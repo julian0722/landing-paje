@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landing Page</title>
+
+   
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="landig.css">
+</head>
+<body>
+    <h2 class="titulo-principal">PET SHOP</h2>
+   
+    <div style="position: relative; width: 100%; height: auto; overflow: hidden; border-radius: 8px; will-change: transform;">
+        <img loading="lazy" style="width: 100%; height: auto; display: block; border: none; margin: 0; padding: 0;"
+            src="PetShop Gabutti.png" alt="PetShop Gabutti">
+    </div>
+
+    
+        
+
+    
+
+    
+    <div class="barra2">
+        <div class="barra-promo">
+            <h5>OFERTAS PARA EL MES DE AGOSTO<br>Solo para quienes se suscriban</h5>
+        </div>
+
+        <div class="barra-camiseta">
+            <h5>ENVIOS AL 50% <br> Refugios totalmente gratis</h5>
+        </div>
+
+        <div class="barra-puntos">
+            <h5>COLCHONES Y ABRIGOS A MITAD DE PRECIO <br>Estamos en Juan B Justo y San Juan</h5>
+        </div>
+    </div>
+
+    <!-- Suscripción -->
+    <div class="suscripcion"> 
+        <input type="email" id="email" placeholder="Ingresa tu gmail" required> 
+        <div class="boton-suscribir">
+            <button id="btn-suscribir" style="width: 150px; height: 50px; font-size: 1.5em; padding: 10px;">Suscribirse</button>
+        </div>
+    </div>
+
+  
+    <div style="text-align:center; font-size:1.5em; margin-top:20px;">
+        Oferta termina en: <span id="timer"></span>
+    </div>
+
+    
+    <section class="preguntas">
+        <details>
+            <summary>¿Hasta dónde llegan?</summary>
+            <p>Por ahora solo Mar del Plata</p>
+        </details>
+
+        <details>
+            <summary>¿Cómo se puede abonar?</summary>
+            <p>Se puede abonar con efectivo, tarjetas de crédito o débito (cualquier banco) y aplicaciones como Mercado Pago</p>
+        </details>
+
+        <details>
+            <summary>¿Cuánto sale el envío?</summary>
+            <p>Puede variar dependiendo de tu ubicación</p>
+        </details>
+
+        <details>
+            <summary>¿Qué más venden?</summary>
+            <p>Tenemos alimento balanceado, camas, abrigos y accesorios para mascotas.</p>
+        </details>
+    </section>
+
+    <!-- Script validación de email -->
+    <script>
+        document.getElementById('btn-suscribir').addEventListener('click', function() {
+            const email = document.getElementById('email').value;
+            if(email && email.includes('@')) {
+                alert('¡Gracias por suscribirte, ' + email + '!');
+                document.getElementById('email').value = '';
+            } else {
+                alert('Por favor, ingresa un correo válido.');
+            }
+        });
+    </script>
+
+    
+    <script>
+        const temporizador = new Date("2025-09-01T00:00:00").getTime();
+        const timerElement = document.getElementById("timer");
+
+        const tempnuevo = () => {
+            const now = new Date().getTime();
+            const distance = temporizador - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            timerElement.textContent =
+                `${days}d : ${hours.toString().padStart(2, '0')}h : ${minutes.toString().padStart(2, '0')}m : ${seconds.toString().padStart(2, '0')}s`;
+
+            if (distance < 0) {
+                timerElement.textContent = "¡La oferta ha terminado!";
+            }
+        };
+
+        tempnuevo();
+        setInterval(tempnuevo, 1000);
+    </script>
+</body>
+</html>
